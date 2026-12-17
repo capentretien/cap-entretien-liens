@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Suivi de candidature</title>
+<style>body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f5f7f7;color:#14161a}main{max-width:620px;margin:40px auto;background:#fff;border:1px solid #dfe5e5;border-radius:14px;padding:28px}h1{font-size:22px;margin:0 0 6px}p{line-height:1.55}.muted{color:#5d6670;font-size:14px}.b{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border-radius:10px;border:1px solid #cfdcdc;background:#fff;font-size:16px;cursor:pointer;color:#14161a;text-decoration:none;box-sizing:border-box}.b:hover{border-color:#0b5d63;background:#eef6f6}.b small{display:block;color:#5d6670}.ok{background:#e9f5ee;border-radius:10px;padding:14px}</style></head>
+<body><main id="m"><p>Chargement…</p></main>
+<script src="lien.js"></script>
+<script>
+const S = [['recue', 'Candidature bien reçue', 'Elle sera étudiée prochainement'], ['etude', 'En cours d’étude', 'Le profil est en cours d’examen'], ['preselection', 'Présélectionnée', 'Le profil fait partie de la sélection'], ['entretien', 'Entretien envisagé', 'Nous allons vous proposer un échange'], ['pourvu', 'Poste pourvu', 'Le recrutement est terminé'], ['refus', 'Non retenue', 'Le profil ne correspond pas à ce poste']];
+unpack(location.hash).then(d => {
+  document.title = 'Suivi — ' + (d.p || 'candidature');
+  document.getElementById('m').innerHTML = `<h1>Où en est cette candidature ?</h1><p><b>${esc(d.n || 'La candidate')}</b> — ${esc(d.p || '')}${d.e ? ' chez ' + esc(d.e) : ''}${d.dt ? '<br><span class="muted">candidature du ' + esc(new Date(d.dt).toLocaleDateString('fr-FR')) + '</span>' : ''}</p>
+  <p class="muted">Un clic suffit : votre messagerie s’ouvre avec un message prêt, que vous pouvez compléter (date d’entretien, commentaire) avant de l’envoyer. Aucune donnée n’est collectée par cette page.</p>
+  ${S.map(([k, l, s]) => `<a class="b" href="mailto:${esc(d.m || '')}?subject=${encodeURIComponent('[CE:' + d.k + ':' + k + '] Suivi de votre candidature — ' + (d.p || ''))}&body=${encodeURIComponent('Bonjour,\n\nStatut de votre candidature au poste de ' + (d.p || '') + ' : ' + l + '.\n' + (k === 'entretien' ? '\nDate et heure proposées : \n' : '') + '\nCommentaire (facultatif) : \n\nCordialement,\n')}">${l}<small>${s}</small></a>`).join('')}
+  ${d.m ? '' : '<p class="muted">Adresse de la candidate non renseignée : répondez-lui directement.</p>'}
+  <p class="muted" style="margin-top:20px">Merci pour votre retour, même bref : il aide énormément les personnes en recherche d’emploi.</p>`;
+}).catch(() => { document.getElementById('m').innerHTML = '<h1>Lien incomplet</h1><p>Ce lien de suivi semble coupé. Demandez à la candidate de vous le renvoyer.</p>'; });
+</script></body></html>
